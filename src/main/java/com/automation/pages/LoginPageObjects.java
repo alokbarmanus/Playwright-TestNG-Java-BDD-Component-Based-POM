@@ -15,12 +15,11 @@ public class LoginPageObjects extends BasePage {
     // -------------------------------------------------------------------------
     // Locators
     // -------------------------------------------------------------------------
-    private final Locator usernameInput;
-    private final Locator passwordInput;
-    private final Locator loginButton;
+    private final TextInput usernameInput;
+    private final TextInput passwordInput;
+    private final Button loginButton;
     private final Locator errorAlert;
     private final Locator requiredErrorMessages;
-    // Keep Locators for error messages for now
 
     public LoginPageObjects() {
         super();
@@ -40,13 +39,13 @@ public class LoginPageObjects extends BasePage {
         navigateTo(ConfigReader.getBaseUrl());
         page.waitForTimeout(2000);
         waitForDomContentLoaded();
-        waitForVisible(usernameInput);
+        waitForVisible(usernameInput.getLocator());
     }
 
     public void navigateToLoginPageWithSecondBrowser() {
         navigateToSecondBrowser(ConfigReader.getBaseUrl());
         waitForDomContentLoaded();
-        waitForVisible(usernameInput);
+        waitForVisible(usernameInput.getLocator());
     }
 
     public void testSimultaneousContexts() {
@@ -126,6 +125,16 @@ public class LoginPageObjects extends BasePage {
 
     /** Exposes the username input {@link Locator} for Playwright assertions. */
     public Locator getUsernameInputLocator() {
-        return usernameInput;
+        return usernameInput.getLocator();
+    }
+
+    /** Exposes the password input {@link Locator} for Playwright assertions. */
+    public Locator getPasswordInputLocator() {
+        return passwordInput.getLocator();
+    }
+
+    /** Exposes the login button {@link Locator} for Playwright assertions. */
+    public Locator getLoginButtonLocator() {
+        return loginButton.getLocator();
     }
 }
