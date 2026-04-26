@@ -4,6 +4,7 @@ import io.cucumber.java.BeforeAll;
 import io.cucumber.java.AfterAll;
 
 public class SuiteHooks {
+    
     @BeforeAll(order = 0)
     public static void beforeAll() {
         // Example: DB seeding or global setup
