@@ -3,7 +3,6 @@ package com.automation.pages;
 import com.automation.base.BasePage;
 import com.automation.utils.ConfigReader;
 import com.automation.components.Button;
-import com.automation.components.Table;
 import com.microsoft.playwright.Locator;
 
 /**
@@ -136,12 +135,12 @@ public class DashboardPageObjects extends BasePage {
     public Locator getUserDropdownNameLocator()     { return userDropdownName; }
     public Locator getMainMenuItemsLocator()        { return mainMenuItems; }
     public Locator getQuickLaunchCardLocator()      { return quickLaunchCard; }
-    public Locator getAssignLeaveLocator()          { return assignLeaveShortcut; }
-    public Locator getLeaveListLocator()            { return leaveListShortcut; }
-    public Locator getTimesheetsLocator()           { return timesheetsShortcut; }
-    public Locator getApplyLeaveLocator()           { return applyLeaveShortcut; }
-    public Locator getMyLeaveLocator()              { return myLeaveShortcut; }
-    public Locator getMyTimesheetLocator()          { return myTimesheetShortcut; }
+    public Locator getAssignLeaveLocator()      { return assignLeaveShortcut.getLocator(); }
+    public Locator getLeaveListLocator()        { return leaveListShortcut.getLocator(); }
+    public Locator getTimesheetsLocator()       { return timesheetsShortcut.getLocator(); }
+    public Locator getApplyLeaveLocator()       { return applyLeaveShortcut.getLocator(); }
+    public Locator getMyLeaveLocator()          { return myLeaveShortcut.getLocator(); }
+    public Locator getMyTimesheetLocator()      { return myTimesheetShortcut.getLocator(); }
     public Locator getTimeAtWorkCardLocator()       { return timeAtWorkCard; }
     public Locator getMyActionsCardLocator()        { return myActionsCard; }
     public Locator getTodaysLeaveCardLocator()      { return todaysLeaveCard; }

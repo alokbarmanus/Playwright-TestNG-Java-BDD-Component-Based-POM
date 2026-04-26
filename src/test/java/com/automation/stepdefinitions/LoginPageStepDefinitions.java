@@ -54,9 +54,9 @@ public class LoginPageStepDefinitions {
         ExtentManager.getTest().info("Username: <b>" + LogUtils.maskSensitiveData(username) + "</b>");
         ExtentManager.getTest().info("Password: <b>" + LogUtils.maskSensitiveData(password) + "</b>");
         Reporter.log(LogUtils.maskSensitiveData(String.format("[Step] Entering username: %s and password: %s", username, password)), true);
-        pom.getLoginPage().usernameInput.fill(context.resolve(username));
-        pom.getLoginPage().passwordInput.fill(context.resolve(password));
-        pom.getLoginPage().loginButton.click();
+        pom.getLoginPage().enterUsername(context.resolve(username));
+        pom.getLoginPage().enterPassword(context.resolve(password));
+        pom.getLoginPage().clickLoginButton();
         ExtentManager.getTest().pass("Login step executed successfully.");
     }
 
